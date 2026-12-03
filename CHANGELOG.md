@@ -28,6 +28,7 @@ All notable changes to this project will be documented in this file. The format 
 - **permissions/exchangeGroups/grantPermission.ps1** and **revokePermission.ps1**: the account reference is validated and trimmed like in the shared mailbox scripts, and DryRun is checked with `-ne $true`.
 
 ### Fixed
+- **correlateOnly/disable.ps1**: with `revokeSignInSessionsOnDisable` disabled, every disable outside Reconciliation failed. The skip branch ended with a `return` at script level; HelloID runs the script inside its own wrapper, so the `return` also ended that wrapper before it read `$outputContext`, even though `Success` was `$true`. The rest of the action is now in an `else` block. Reported by Martijn.
 - **Windows PowerShell 5.1** (found with a live test of all scripts in 5.1; PowerShell 7 behaves as before):
   - **Resolve-MS-Entra-ExoError** (37 scripts): 5.1 only fills `ErrorDetails` for a response with a `Content-Length`, and Graph sends chunked responses. The body read from the response is now parsed like `ErrorDetails`, so the audit log shows `code: message` instead of the raw JSON.
   - **groups** and **educationalGroups members/owners grantPermission.ps1**: "already a member/owner" was not recognised in 5.1 (same cause), so granting again failed. The body is read from the response when `ErrorDetails` is empty.
