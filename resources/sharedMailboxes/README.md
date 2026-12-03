@@ -2,6 +2,14 @@
 
 `resources.ps1` creates shared mailboxes in Exchange Online, based on the resource data (`ExternalId` and `DisplayName` of the source data, for example departments). The shared mailboxes are used by the dynamic permissions in [permissions/sharedMailboxes](../../permissions/sharedMailboxes/README.md). The script uses the [Exchange Online Admin API](https://learn.microsoft.com/en-us/exchange/reference/admin-api-overview) (REST), not the ExchangeOnlineManagement module.
 
+> [!WARNING]
+> **Beta endpoints of the Exchange Online Admin API**
+> The scripts in this folder call the Exchange Online Admin API directly and mainly use its `beta` endpoint (`InvokeCommand`), which is only available for Exchange Online (cloud). This endpoint is not part of the [documented and generally available Exchange Online Admin API](https://learn.microsoft.com/en-us/exchange/reference/admin-api-overview); Microsoft can change or remove it at any time without notice.
+>
+> **We recommend the [HelloID Exchange Online connector](https://github.com/Tools4everBV/HelloID-Conn-Prov-Target-ExchangeOnline)** for managing Exchange Online permissions. It uses the supported [ExchangeOnlineManagement PowerShell module](https://learn.microsoft.com/en-us/powershell/exchange/exchange-online-powershell).
+>
+> If you use these scripts, take into account that a change by Microsoft can make them stop working, and that they may then need to be adjusted.
+
 ## How it works
 
 1. All shared mailboxes are retrieved (`Get-Mailbox` with `-Filter "RecipientTypeDetails -eq 'SharedMailbox'"`).
