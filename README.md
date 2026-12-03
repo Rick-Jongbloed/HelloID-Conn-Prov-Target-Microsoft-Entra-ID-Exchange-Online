@@ -156,6 +156,7 @@ The permissions below are needed for the account scripts (`create.ps1`, `update.
 | [permissions/regionalConfiguration](./permissions/regionalConfiguration/README.md)    | Language, date/time format and time zone of the mailbox       | Exchange Online                                     |
 | [resources/groups](./resources/groups/README.md)                                      | Resources: create groups                                      | Graph                                               |
 | [resources/teams](./resources/teams/README.md)                                        | Resources: create teams                                       | Graph                                               |
+| [resources/educationalGroups](./resources/educationalGroups/README.md)                | Resources: create educational teams (Teams for education)     | Graph                                               |
 | [resources/exchangeGroups](./resources/exchangeGroups/README.md)                      | Resources: create distribution groups                         | Exchange Online                                     |
 | [resources/sharedMailboxes](./resources/sharedMailboxes/README.md)                    | Resources: create shared mailboxes                            | Exchange Online                                     |
 | [temporaryAccessPass](./temporaryAccessPass/README.md)                                | Temporary Access Pass                                         | Graph                                               |

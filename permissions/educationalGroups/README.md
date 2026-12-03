@@ -86,6 +86,8 @@ One permission in HelloID (for example *EDU Teams - Members*) then covers all te
 
 ### Resources: creating the teams
 
+See also [resources/educationalGroups](../../resources/educationalGroups/README.md).
+
 The resource scripts create a team for every unique `ExternalId` in the resource data, with the name `<prefix>_<ExternalId>_<school year>`. A team that already exists (same display name) is correlated. At most 200 teams are created per run (`$maximumAmountToCreatePerRun`); at the start of a school year several runs are needed.
 
 | Script | How the team is created | Prefix used |
