@@ -133,7 +133,8 @@ The permissions below are needed for the account scripts (`create.ps1`, `update.
   - `User-PasswordProfile.ReadWrite.All`: set the password on create
   - `User-Phone.ReadWrite.All`: update `mobilePhone` and `businessPhones`
 - **Exchange Online** (only when `Exchange Online integration` is enabled):
-  - API permission `Exchange.ManageAsApp` (Office 365 Exchange Online, application)
+  - API permission `Exchange.AdminAPI.ManageAsApp` (Office 365 Exchange Online, application; formerly `Exchange.ManageAsApp` / `Exchange.ManageAsAppV2`)
+  - Add it via **API permissions** > **Add a permission** > **APIs my organization uses** > **Office 365 Exchange Online** > **Application permissions**, then grant admin consent (it is not listed under Microsoft Graph)
   - Entra ID role **Exchange Recipient Administrator** assigned to the App Registration
 - **Certificate:**
   - Upload the public key file (.cer) in Entra ID
@@ -162,7 +163,7 @@ The permissions below are needed for the account scripts (`create.ps1`, `update.
 | [temporaryAccessPass](./temporaryAccessPass/README.md)                                | Temporary Access Pass                                         | Graph                                               |
 | [guestInvite](#inviting-guest-accounts)                                               | Invite guest accounts                                         | Graph (`User.Invite.All`)                           |
 
-The Exchange Online permission scripts use the Exchange Online Admin API (REST), not the ExchangeOnlineManagement module. They need `Exchange.ManageAsApp` and the **Exchange Recipient Administrator** role, also when `Exchange Online integration` is disabled for the accounts.
+The Exchange Online permission scripts use the Exchange Online Admin API (REST), not the ExchangeOnlineManagement module. They need `Exchange.AdminAPI.ManageAsApp` (formerly `Exchange.ManageAsApp` / `Exchange.ManageAsAppV2`) and the **Exchange Recipient Administrator** role, also when `Exchange Online integration` is disabled for the accounts.
 
 > [!NOTE]
 > Revoking sign-in sessions on disable (`revokeSignInSessionsOnDisable`) is covered by `User.ReadWrite.All`. If you want to use least privileged permissions, `User.RevokeSessions.All` is sufficient for this action.

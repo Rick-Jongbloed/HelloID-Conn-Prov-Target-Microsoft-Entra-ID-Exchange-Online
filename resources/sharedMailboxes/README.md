@@ -39,5 +39,6 @@ Adjust `$namePrefix`, the name and the attributes in the script when the custome
 
 | Type                                                   | Permission                                                    |
 | ------------------------------------------------------ | ------------------------------------------------------------- |
-| API permission (Office 365 Exchange Online, application) | `Exchange.ManageAsApp`                                        |
+| API permission (Office 365 Exchange Online, application) | `Exchange.AdminAPI.ManageAsApp` (formerly `Exchange.ManageAsApp` / `Exchange.ManageAsAppV2`) |
 | Entra ID role assigned to the app registration         | **Exchange Recipient Administrator**                          |
+> **Note:** this permission is not in the Microsoft Graph list. In the App Registration go to **API permissions** > **Add a permission** > **APIs my organization uses**, search for **Office 365 Exchange Online**, choose **Application permissions** and grant admin consent.
