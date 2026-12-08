@@ -10,6 +10,9 @@ Grants an account rights on a shared mailbox in Exchange Online.
 >
 > If you use these scripts, take into account that a change by Microsoft can make them stop working, and that they may then need to be adjusted.
 
+> [!IMPORTANT]
+> **Concurrent sessions** must be set to **1** for the connector to work correctly with the Exchange Online Admin API. If you use a higher value, you will get many unnecessary errors.
+
 - **Permissions:** three per shared mailbox: `Shared Mailbox - <name> - Full Access`, `- Send As` and `- Send on Behalf`. The `Id` is the `ExternalDirectoryObjectId` of the mailbox.
 - **Full Access** (`Add/Remove-MailboxPermission`) and **Send As** (`Add/Remove-RecipientPermission`) use the beta `InvokeCommand` endpoint; after the change the script checks that the right is visible (or gone) before it reports success. **Send on Behalf** uses the v2.0 `Mailbox` endpoint (`Set-Mailbox -GrantSendOnBehalfTo`).
 - Grant and revoke are idempotent: a right that is already present (grant) or already gone (revoke) counts as success.
