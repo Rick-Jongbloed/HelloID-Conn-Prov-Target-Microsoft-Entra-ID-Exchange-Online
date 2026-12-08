@@ -10,6 +10,9 @@ Manages the membership of an account in distribution groups and mail-enabled sec
 >
 > If you use these scripts, take into account that a change by Microsoft can make them stop working, and that they may then need to be adjusted.
 
+> [!IMPORTANT]
+> **Concurrent sessions** must be set to **1** for the connector to work correctly with the Exchange Online Admin API. If you use a higher value, you will get many unnecessary errors.
+
 - **Permissions:** every distribution group and mail-enabled security group is a permission. The `Id` is the `ExchangeObjectId` of the group (the `Guid` can change during a tenant relocation). Grant and revoke also accept the `Guid` of existing entitlements.
 - Grant and revoke are idempotent: already a member (grant) or not a member (revoke) counts as success.
 
