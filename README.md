@@ -165,6 +165,11 @@ The permissions below are needed for the account scripts (`create.ps1`, `update.
 
 The Exchange Online permission scripts use the Exchange Online Admin API (REST), not the ExchangeOnlineManagement module. They need `Exchange.AdminAPI.ManageAsApp` (formerly `Exchange.ManageAsApp` / `Exchange.ManageAsAppV2`) and the **Exchange Recipient Administrator** role, also when `Exchange Online integration` is disabled for the accounts.
 
+> [!IMPORTANT]
+> **Set Concurrent sessions to 1 when you use the Exchange Online Admin API**
+>
+> **Concurrent sessions** must be set to **1** for the connector to work correctly with the Exchange Online Admin API. This applies when `Exchange Online integration` is enabled for the accounts, and also when you use the Exchange Online permission scripts (shared mailboxes, Exchange groups, calendar folder permission, out of office and regional configuration) or the Exchange resource scripts. If you use a higher value, you will get many unnecessary errors.
+
 > [!NOTE]
 > Revoking sign-in sessions on disable (`revokeSignInSessionsOnDisable`) is covered by `User.ReadWrite.All`. If you want to use least privileged permissions, `User.RevokeSessions.All` is sufficient for this action.
 
