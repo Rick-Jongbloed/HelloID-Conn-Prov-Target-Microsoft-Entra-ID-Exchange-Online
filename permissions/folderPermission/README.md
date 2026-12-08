@@ -10,6 +10,9 @@ Sets the access right of a user (by default `Default`, meaning everyone in the o
 >
 > If you use these scripts, take into account that a change by Microsoft can make them stop working, and that they may then need to be adjusted.
 
+> [!IMPORTANT]
+> **Concurrent sessions** must be set to **1** for the connector to work correctly with the Exchange Online Admin API. If you use a higher value, you will get many unnecessary errors.
+
 - **Permissions:** one per access right: `AvailabilityOnly`, `LimitedDetails`, `Reviewer` and `Editor` (see [Set-MailboxFolderPermission](https://learn.microsoft.com/en-us/powershell/module/exchange/set-mailboxfolderpermission)). Adjust `permissions.ps1` to offer other users or access rights.
 - **Grant:** looks up the calendar folder (its name depends on the mailbox language, e.g. `Calendar` or `Agenda`) and sets the access right.
 - There is **no revoke script**: the access right stays as it is when the entitlement is revoked. Grant a different access right to change it.
