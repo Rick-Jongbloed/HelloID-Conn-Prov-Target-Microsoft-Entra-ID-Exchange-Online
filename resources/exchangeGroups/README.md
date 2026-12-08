@@ -10,6 +10,9 @@
 >
 > If you use this script, take into account that a change by Microsoft can make it stop working, and that it may then need to be adjusted.
 
+> [!IMPORTANT]
+> **Concurrent sessions** must be set to **1** for the connector to work correctly with the Exchange Online Admin API. If you use a higher value, you will get many unnecessary errors.
+
 ## How it works
 
 1. All distribution groups are retrieved (`Get-DistributionGroup` with `-Filter "IsDirSynced -eq 'False'"`).
