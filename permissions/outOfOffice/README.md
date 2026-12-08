@@ -8,6 +8,9 @@
 >
 > If you use these scripts, take into account that a change by Microsoft can make them stop working, and that they may then need to be adjusted.
 
+> [!IMPORTANT]
+> **Concurrent sessions** must be set to **1** for the connector to work correctly with the Exchange Online Admin API. If you use a higher value, you will get many unnecessary errors.
+
 This permission toggles the out of office reply on the mailbox:
 
 | Script                  | Action                                                                              |
