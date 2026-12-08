@@ -10,6 +10,9 @@ Sets the language, date and time format and time zone of the account's mailbox.
 >
 > If you use these scripts, take into account that a change by Microsoft can make them stop working, and that they may then need to be adjusted.
 
+> [!IMPORTANT]
+> **Concurrent sessions** must be set to **1** for the connector to work correctly with the Exchange Online Admin API. If you use a higher value, you will get many unnecessary errors.
+
 - **Permissions:** one per configuration. The default is `MailboxRegionalConfiguration-NL`: language `nl-NL`, date format `dd-MM-yy`, time format `H:mm`, time zone `W. Europe Standard Time`, default folder names localized (e.g. `Inbox` becomes `Postvak IN`).
 - To add a configuration, add a permission to `permissions.ps1` and an entry with the same id to `$regionalConfigurations` in `grantPermission.ps1`.
 - There is **no revoke script**: the configuration stays as it is when the entitlement is revoked.
